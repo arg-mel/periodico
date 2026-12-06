@@ -1,0 +1,14 @@
+<!-- templates/articulos/comentario_eliminar.html -->
+{% extends "base.html" %}
+
+{% block titulo %}Eliminar comentario{% endblock titulo %}
+
+{% block contenido %}
+  <h1 class="h3 mb-3">Eliminar comentario</h1>
+  <p>¿Seguro que quieres eliminar tu comentario "{{ comentario.comentario }}"? Esta acción no se puede deshacer.</p>
+  <form action="" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a class="btn btn-outline-secondary" href="{{ comentario.get_absolute_url }}">Cancelar</a>
+  </form>
+{% endblock contenido %}
